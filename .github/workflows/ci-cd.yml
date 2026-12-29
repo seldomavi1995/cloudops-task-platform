@@ -35,7 +35,7 @@ jobs:
       - name: Lint with Ruff
         run: ruff check app tests
       - name: Run unit & API tests
-        run: pytest -v
+        run: python -m pytest -v
 
   frontend-ci:
     name: Frontend Build
@@ -110,7 +110,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trivy vulnerability scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: local/${{ matrix.service }}:ci
           format: table

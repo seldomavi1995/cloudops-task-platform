@@ -13,7 +13,7 @@ logs: ## Tail Docker Compose logs
 	docker compose logs -f --tail=100
 
 test: ## Run backend pytest suite
-	cd backend && pytest -v
+	cd backend && python -m pytest -v
 
 lint: ## Run Ruff linter on backend
 	cd backend && ruff check app tests
