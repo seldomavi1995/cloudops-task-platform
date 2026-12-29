@@ -1,0 +1,14 @@
+apiVersion: v2
+name: cloudops-platform
+description: Production-grade Helm chart for the 3-tier CloudOps Task & Incident Platform
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - devops
+  - fastapi
+  - react
+  - kubernetes
+  - prometheus
+maintainers:
+  - name: Abhinandan Das

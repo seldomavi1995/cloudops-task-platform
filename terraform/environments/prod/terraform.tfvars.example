@@ -1,0 +1,5 @@
+aws_region = "ap-south-1"
+environment = "prod"
+vpc_cidr    = "10.20.0.0/16"
+azs         = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+db_password = "replace-with-secrets-manager-value"

@@ -1,0 +1,25 @@
+environment: dev
+
+backend:
+  replicas: 1
+  hpa:
+    enabled: false
+
+frontend:
+  replicas: 1
+  hpa:
+    enabled: false
+
+postgres:
+  enabled: true
+  storageSize: 1Gi
+
+redis:
+  enabled: true
+
+ingress:
+  enabled: true
+  host: cloudops.local
+
+pdb:
+  enabled: false

@@ -1,0 +1,74 @@
+environment: dev
+
+backend:
+  image:
+    repository: ghcr.io/seldomavi1995/cloudops-task-platform-backend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+frontend:
+  image:
+    repository: ghcr.io/seldomavi1995/cloudops-task-platform-frontend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  port: 8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 75
+
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  database: cloudops
+  username: cloudops
+  password: change-me-via-external-secrets
+  storageSize: 5Gi
+  externalHost: ""
+
+redis:
+  enabled: true
+  image: redis:7.4-alpine
+  externalUrl: ""
+
+config:
+  cacheTtlSeconds: "30"
+  corsOrigins: "*"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: cloudops.local
+  tls:
+    enabled: false
+    secretName: cloudops-tls
+
+networkPolicy:
+  enabled: true
+
+pdb:
+  enabled: true
+  minAvailable: 1

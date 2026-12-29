@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: cloudops-dashboards
+    orgId: 1
+    folder: CloudOps
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

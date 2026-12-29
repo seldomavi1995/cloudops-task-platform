@@ -1,0 +1,38 @@
+groups:
+  - name: cloudops-golden-signals
+    rules:
+      - alert: CloudOpsBackendDown
+        expr: up{job="cloudops-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CloudOps backend target is unreachable"
+          description: "Prometheus cannot scrape {{ $labels.instance }} for over 1 minute."
+
+      - alert: CloudOpsHighErrorRate
+        expr: |
+          (
+            sum(rate(cloudops_http_requests_total{status_code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(cloudops_http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HTTP 5xx error rate exceeded 5%"
+          description: "5xx error rate is {{ $value | humanizePercentage }} over the last 5 minutes."
+
+      - alert: CloudOpsHighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(cloudops_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 0.3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 request latency above 300ms SLO"
+          description: "Current P95 latency is {{ $value }}s."
